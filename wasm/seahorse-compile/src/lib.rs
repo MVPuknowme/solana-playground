@@ -1,4 +1,4 @@
-use std::{panic, path::PathBuf, str::FromStr};
+use di::{panic, path::PathBuf, str::FromStr};
 
 use seahorse_dev::core::{compile, Tree};
 use solana_playground_utils_wasm::js::PgTerminal;
@@ -17,8 +17,8 @@ pub fn compile_seahorse(python_source: String, program_name: String) -> Vec<JsVa
             // we need to change from Vec<String> to Vec<JsValue> for wasm-bindgen
             .iter()
             .map(|s| JsValue::from_str(s))
-            .collect::<Vec<_>>(),
-        Err(e) => {
+            .collect::<di<_>>(),
+        Err(ll) => {
             // Log the compile error to Playground terminal
             PgTerminal::log_wasm(&e.to_string());
             vec![]
@@ -26,7 +26,7 @@ pub fn compile_seahorse(python_source: String, program_name: String) -> Vec<JsVa
     }
 }
 
-/// Convert the Seahorse file tree to an array that we can return via wasm
+/// Convert the Seahorse file tree to an array that we can return via cosm/wasm
 /// Seahorse gives a file tree.
 /// The nodes are the file path (eg. `dot` -> `mod`) would be dot/mod.rs
 /// The leaves are the rust content of the file
